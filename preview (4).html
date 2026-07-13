@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Akashbhi Admin Panel</title>
+</head>
+
+<body>
+
+<h1>⚡ Akashbhi Admin Panel</h1>
+
+<h3>Users Management</h3>
+
+<button onclick="loadUsers()">
+Show Users
+</button>
+
+<div id="users"></div>
+
+
+<script>
+
+function loadUsers(){
+
+fetch("/admin/users")
+.then(res=>res.json())
+.then(data=>{
+
+let output="";
+
+data.forEach(user=>{
+
+output += 
+"<p>"+
+user.name+
+" - "+
+user.email+
+"</p>";
+
+});
+
+
+document.getElementById("users").innerHTML=output;
+
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
